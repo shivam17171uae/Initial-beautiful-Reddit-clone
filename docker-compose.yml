@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  reddit-clone:
+    build: .
+    image: my-reddit-clone-app
+    container_name: reddit-clone
+    restart: unless-stopped
+    ports:
+      - "8080:3001" # Access the app via port 8080 on your Proxmox container IP
+# ==============================================================================
+# BACKEND FILES
+# ==============================================================================
+
+# Create backend/package.json
+cat <<'EOF' > backend/package.json
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "ws": "^8.13.0"
+  }
+}
